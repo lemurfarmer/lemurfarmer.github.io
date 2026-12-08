@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Issaquah Community Calendar · Donovan Richards</title>
+<meta name="description" content="One place to see what Issaquah's community groups are doing this month.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.hero.events { background:linear-gradient(135deg,rgba(14,58,86,.80),rgba(22,96,78,.70)), url("../images/case-community-coffee.jpg") center/cover; }
+.hero.events .wrap { padding:72px 24px 80px; }
+.editorial.cal { padding-top:8px; }
+.item .when { font-family:Inter, Arial, sans-serif; font-size:13px; color:var(--pmuted); }
+.item h4 a:hover { text-decoration:underline; }
+.daylabel { font-size:24px; margin:30px 0 4px; padding-bottom:6px; border-bottom:3px double var(--pline); }
+main .daylabel:first-child { margin-top:0; }
+.empty { color:var(--pmuted); font-style:italic; }
+aside .card + .card { margin-top:20px; }
+.mhead { display:flex; justify-content:space-between; align-items:center; margin:0 0 10px; }
+.mhead h4 { margin:0; }
+.mhead button { background:none; border:1px solid var(--pline); color:var(--pink); width:30px; height:30px; cursor:pointer; font-size:16px; }
+.mhead button:disabled { opacity:.3; cursor:default; }
+.grid { display:grid; grid-template-columns:repeat(7,1fr); gap:3px; font-family:Inter, Arial, sans-serif; text-align:center; }
+.grid .dow { font-size:11px; color:var(--pmuted); padding:4px 0; text-transform:uppercase; }
+.grid button { border:0; background:transparent; color:var(--pink); padding:7px 0 9px; font:14px Inter, Arial, sans-serif; cursor:pointer; position:relative; }
+.grid button.has::after { content:""; position:absolute; left:50%; bottom:3px; width:5px; height:5px; margin-left:-2.5px; border-radius:50%; background:var(--rust); }
+.grid button:hover:not(:disabled) { background:var(--paper); }
+.grid button.today { outline:1px solid var(--pink); }
+.grid button.sel { background:var(--pink); color:#fff; }
+.grid button.sel::after { background:#fff; }
+.grid button:disabled { color:#b9c9c3; cursor:default; }
+.reset { margin-top:12px; }
+.types { display:flex; flex-wrap:wrap; gap:6px; }
+.types button { border:1px solid var(--pline); background:#fff; color:var(--pink); padding:6px 10px; font:13px Inter, Arial, sans-serif; cursor:pointer; }
+.types button[aria-pressed="true"] { background:var(--pink); border-color:var(--pink); color:#fff; }
+aside .card p a { text-decoration:underline; }
+aside .b { cursor:pointer; background:#fff; width:100%; color:var(--pink); }
+@media (max-width:780px){ .cols aside { order:-1; } }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../index.html">Donovan Richards</a><nav><a href="../index.html#work">Work</a><a href="../index.html#writing">Writing</a><a href="index.html">Events</a><a href="../index.html#contact">Contact</a></nav></div></header>
+
+<div class="hero events"><div class="wrap">
+  <h1>What's happening in Issaquah</h1>
+  <p>One place to see what our community groups are doing, so more people can find a way in.</p>
+  <div><a class="btn" href="#calendar">See this month ↓</a><a class="btn ghost" href="https://www.linkedin.com/in/donovan-richards">Add your group</a></div>
+</div></div>
+
+<div class="seam"></div>
+
+<section class="editorial cal" id="calendar"><div class="wrap">
+  <div class="mast"><div class="over">Issaquah community calendar</div><h2 id="mastTitle">This Month</h2></div>
+  <div class="cols">
+    <main id="list"></main>
+    <aside>
+      <div class="card">
+        <div class="mhead"><button id="prev" aria-label="Previous month">‹</button><h4 id="mtitle"></h4><button id="next" aria-label="Next month">›</button></div>
+        <div class="grid" id="grid"></div>
+        <button class="b reset" id="reset">Show all upcoming</button>
+      </div>
+      <div class="card">
+        <h4>Filter by type</h4>
+        <div class="types" id="types" role="group" aria-label="Filter by type"></div>
+      </div>
+      <div class="card">
+        <h4>About this calendar</h4>
+        <p>A first version, last checked December 7, 2026. It pulls from the <a href="https://issaquahhighlands.com/events/">Issaquah Highlands Council</a>, the <a href="https://www.issaquahwa.gov/m/calendar">City of Issaquah</a>, and the <a href="https://issaquahalps.org/hikesandevents">Issaquah Alps Trails Club</a>. Events change, so confirm with the host before you go.</p>
+        <p>Coming next: Kiwanis, Rotary, The Circle, The Garage, the Chamber, Mountains to Sound Greenway, and ParentWiser.</p>
+        <a class="b" href="https://www.linkedin.com/in/donovan-richards">Run a group? Send me your dates</a>
+      </div>
+    </aside>
+  </div>
+</div></section>
+
+<footer><div class="wrap">Want to talk? Find me on <a href="https://www.linkedin.com/in/donovan-richards">LinkedIn</a>.<br>© 2026 Donovan Richards · wherepenmeetspaper.com<br><span style="font-size:12px">Top photo: <a href="https://commons.wikimedia.org/wiki/File:Coffee_break_Finnish_railway_officers_group_in_1955,_Helsinki.jpg">Coffee break, Helsinki, 1955</a> by Reino Kalevi Lehtonen, public domain</span></div></footer>
+<script>
+const EVENTS = 
+[{"d":"2026-12-07","t":"09:30","e":"12:30","title":"Figure Drawing Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/figure-drawing-group-2-5/2026-12-07/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-07","t":"13:00","e":"16:00","title":"Afternoon Mah Jongg","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/afternoon-mah-jongg-4/2026-12-07/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-07","t":"18:00","e":"19:00","title":"Issaquah Highlands Toastmasters","where":"Online","url":"https://issaquahhighlands.com/event/issaquah-highlands-toastmasters-virtual-4/2026-12-07/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-07","t":"18:30","e":"","title":"Arts Commission (special meeting)","where":"Steelhead Room, City Hall","cat":"Civic","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-08","t":"09:00","e":"13:00","title":"Co-Working Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/co-working-group-6-2/2026-12-08/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-08","t":"10:00","e":"13:00","title":"Free Studio Headshots","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/free-studio-headshots-2/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-08","t":"14:00","e":"15:30","title":"Senior Social Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/senior-social-group-10-13/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-08","t":"17:30","e":"18:30","title":"IHCA Finance Committee","where":"Online","url":"https://issaquahhighlands.com/event/ihca-finance-committee-3-3-2/2026-12-08/","src":"Issaquah Highlands Council","cat":"Civic"},{"d":"2026-12-08","t":"19:00","e":"20:30","title":"Book Club","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/book-club-9-2/2026-12-08/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-08","t":"19:00","e":"","title":"City Council regular meeting (incl. public hearing on Sunrise of Issaquah bonds)","where":"Council Chambers, City Hall South","cat":"Civic","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-09","t":"06:30","e":"07:30","title":"Tai Chi Fitness Class","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/tai-chi-fitness-class-4/2026-12-09/","src":"Issaquah Highlands Council","cat":"Health & wellness"},{"d":"2026-12-09","t":"09:00","e":"09:45","title":"Yarns & Threads Group – Online","where":"Online","url":"https://issaquahhighlands.com/event/yarns-threads-group-online-5/2026-12-09/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-09","t":"10:00","e":"12:00","title":"Yarns & Threads Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/yarns-threads-group-8/2026-12-09/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-09","t":"13:00","e":"16:00","title":"All Abilities Social Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/all-abilities-community/2026-12-09/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-09","t":"18:00","e":"21:00","title":"Chess Club","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/chess-club-4-11/2026-12-09/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-09","t":"18:30","e":"","title":"Environmental Board","where":"Tibbetts Creek Manor","cat":"Civic","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-09","t":"18:30","e":"","title":"Sister Cities Commission","where":"Steelhead Room, City Hall","cat":"Civic","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-10","t":"18:30","e":"","title":"Planning Policy Commission (public hearings on the land use code)","where":"Council Chambers, City Hall South","cat":"Civic","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-11","t":"06:30","e":"07:30","title":"Tai Chi Fitness Class","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/tai-chi-fitness-class-5/2026-12-11/","src":"Issaquah Highlands Council","cat":"Health & wellness"},{"d":"2026-12-11","t":"09:30","e":"12:30","title":"Portrait Drawing Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/portrait-drawing-group/2026-12-11/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-11","t":"14:00","e":"15:00","title":"Meditation Group","where":"Virtual","url":"https://issaquahhighlands.com/event/meditation-group-5-2-2/2026-12-11/","src":"Issaquah Highlands Council","cat":"Health & wellness"},{"d":"2026-12-11","t":"18:00","e":"21:00","title":"Parents Night Out","where":"Blakely Hall","cat":"Family","src":"City of Issaquah / Highlands Council","url":"https://issaquahhighlands.com/event/parents-night-out-8/"},{"d":"2026-12-12","t":"08:00","e":"09:15","title":"Mindfulness Yoga","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/mindfulness-yoga-5/","src":"Issaquah Highlands Council","cat":"Health & wellness"},{"d":"2026-12-12","t":"09:00","e":"14:00","title":"Holiday Gift Market (Issaquah Farmers Market)","where":"Pickering Barn","cat":"Holiday","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-12","t":"11:00","e":"16:00","title":"Historically Hip Artisan Market","where":"Historic Shell Station","cat":"Holiday","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-13","t":"11:00","e":"16:00","title":"Historically Hip Artisan Market","where":"Historic Shell Station","cat":"Holiday","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-14","t":"09:30","e":"12:30","title":"Figure Drawing Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/figure-drawing-group-2-5/2026-12-14/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-14","t":"13:00","e":"16:00","title":"Afternoon Mah Jongg","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/afternoon-mah-jongg-4/2026-12-14/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-14","t":"17:30","e":"18:00","title":"City Council special meeting","where":"Council Chambers, City Hall South","cat":"Civic","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-14","t":"18:30","e":"","title":"Arts Commission","where":"Steelhead Room, City Hall","cat":"Civic","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-15","t":"09:00","e":"13:00","title":"Co-Working Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/co-working-group-6-2/2026-12-15/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-15","t":"14:00","e":"15:30","title":"Senior Social Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/senior-social-group-10-14/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-15","t":"18:00","e":"19:30","title":"Community Chanukah Lighting","where":"Grand Ridge Plaza","url":"https://issaquahhighlands.com/event/community-chanukah-lighting-3/","src":"Issaquah Highlands Council","cat":"Holiday"},{"d":"2026-12-15","t":"19:00","e":"","title":"Issaquah Youth Advisory Board","where":"Issaquah Community Center","cat":"Civic","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-16","t":"10:00","e":"12:00","title":"Yarns & Threads Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/yarns-threads-group-8/2026-12-16/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-16","t":"13:00","e":"16:00","title":"All Abilities Social Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/all-abilities-community/2026-12-16/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-16","t":"17:00","e":"","title":"Cemetery Board (special meeting)","where":"Steelhead Room, City Hall","cat":"Civic","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-16","t":"18:00","e":"21:00","title":"Chess Club","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/chess-club-4-11/2026-12-16/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-16","t":"18:00","e":"","title":"Economic Vitality Commission","where":"Tibbetts Creek Manor","cat":"Civic","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-17","t":"","e":"","title":"Restoration work party, Squak Mountain (see the club's page for time and sign-up)","where":"Squak Mountain State Park","cat":"Outdoors & volunteering","src":"Issaquah Alps Trails Club","url":"https://issaquahalps.org/hikesandevents/2026/12/17/restoration-event-squak-mtn-wsp"},{"d":"2026-12-17","t":"19:00","e":"22:00","title":"Poker Night","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/poker-night-17/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-18","t":"09:30","e":"12:30","title":"Portrait Drawing Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/portrait-drawing-group/2026-12-18/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-18","t":"14:00","e":"15:00","title":"Meditation Group","where":"Virtual","url":"https://issaquahhighlands.com/event/meditation-group-5-2-2/2026-12-18/","src":"Issaquah Highlands Council","cat":"Health & wellness"},{"d":"2026-12-18","t":"19:00","e":"21:00","title":"Ugly Sweater Karaoke","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/save-the-date-ugly-sweater-karaoke/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-18","t":"19:00","e":"21:00","title":"Her Time: Talk, Laugh, Repeat","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/her-time-talk-laugh-repeat-3-2-4/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-19","t":"08:00","e":"09:15","title":"Mindfulness Yoga","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/mindfulness-yoga/2026-12-19/","src":"Issaquah Highlands Council","cat":"Health & wellness"},{"d":"2026-12-20","t":"13:00","e":"16:00","title":"All Abilities Afternoon","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/all-abilities-afternoon-4/","src":"Issaquah Highlands Council","cat":"Community & social"},{"d":"2026-12-21","t":"09:30","e":"12:30","title":"Figure Drawing Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/figure-drawing-group-2-5/2026-12-21/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-21","t":"13:30","e":"19:30","title":"Yuletide on Front Street","where":"Front Street, downtown","cat":"Holiday","src":"City of Issaquah","url":"https://www.issaquahwa.gov/m/calendar?startDate=2026-12-01&endDate=2026-12-31&cat=0"},{"d":"2026-12-21","t":"18:00","e":"19:00","title":"Issaquah Highlands Toastmasters","where":"Online","url":"https://issaquahhighlands.com/event/issaquah-highlands-toastmasters-5/2026-12-21/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-23","t":"09:00","e":"09:45","title":"Yarns & Threads Group – Online","where":"Online","url":"https://issaquahhighlands.com/event/yarns-threads-group-online-6-2/2026-12-23/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-23","t":"10:00","e":"12:00","title":"Yarns & Threads Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/yarns-threads-group-8/2026-12-23/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-23","t":"18:00","e":"21:00","title":"Chess Club","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/chess-club-4-11/2026-12-23/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-25","t":"14:00","e":"15:00","title":"Meditation Group","where":"Virtual","url":"https://issaquahhighlands.com/event/meditation-group-5-2-2-3/","src":"Issaquah Highlands Council","cat":"Health & wellness"},{"d":"2026-12-28","t":"09:30","e":"12:30","title":"Figure Drawing Group","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/figure-drawing-group-2-5/2026-12-28/","src":"Issaquah Highlands Council","cat":"Arts & learning"},{"d":"2026-12-30","t":"09:00","e":"15:00","title":"Blood Donation Pop-Up","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/blood-donation-pop-up-12-6/","src":"Issaquah Highlands Council","cat":"Service"},{"d":"2026-12-30","t":"18:00","e":"21:00","title":"Chess Club","where":"Blakely Hall","url":"https://issaquahhighlands.com/event/chess-club-4-11/2026-12-30/","src":"Issaquah Highlands Council","cat":"Arts & learning"}]
+;
+const CATS=["All","Community & social","Holiday","Family","Outdoors & volunteering","Arts & learning","Health & wellness","Service","Civic"];
+const pad=n=>String(n).padStart(2,"0");
+const now=new Date();
+const today=now.getFullYear()+"-"+pad(now.getMonth()+1)+"-"+pad(now.getDate());
+const months=[...new Set(EVENTS.map(e=>e.d.slice(0,7)))].sort();
+let cat="All", day=null;
+let month=months.find(m=>m>=today.slice(0,7)) || months[months.length-1];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function fmtTime(t){ if(!t) return "Time on host's page"; let [h,m]=t.split(":").map(Number); const ap=h>=12?"pm":"am"; h=h%12||12; return h+(m?":"+pad(m):"")+" "+ap; }
+const fmtDay=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+const monthName=m=>new Date(m+"-15T12:00:00").toLocaleDateString("en-US",{month:"long",year:"numeric"});
+const visible=()=>EVENTS.filter(e=>cat==="All"||e.cat===cat);
+function renderList(){
+  let ev=visible().filter(e=> day ? e.d===day : (e.d>=today && e.d.slice(0,7)===month));
+  $("mastTitle").textContent= day ? fmtDay(day) : monthName(month);
+  if(!ev.length){ $("list").innerHTML='<p class="empty">Nothing listed'+(day?" for this day":"")+(cat!=="All"?" in "+esc(cat):"")+' yet. Try another day or type.</p>'; return; }
+  const days={}; ev.forEach(e=>(days[e.d]=days[e.d]||[]).push(e));
+  $("list").innerHTML=Object.keys(days).sort().map(d=>(day?"":'<h3 class="daylabel">'+fmtDay(d)+'</h3>')+days[d].map(e=>
+    '<div class="item"><div class="ek">'+esc(e.cat)+'</div><h4><a href="'+esc(e.url)+'" target="_blank" rel="noopener">'+esc(e.title)+'</a></h4><div class="when">'+fmtTime(e.t)+(e.e?"–"+fmtTime(e.e):"")+' · '+esc(e.where)+' · '+esc(e.src)+'</div></div>').join("")).join("");
+}
+function renderGrid(){
+  $("mtitle").textContent=monthName(month);
+  const i=months.indexOf(month); $("prev").disabled=i<=0; $("next").disabled=i>=months.length-1;
+  const [y,m]=month.split("-").map(Number);
+  const first=new Date(y,m-1,1).getDay(), n=new Date(y,m,0).getDate();
+  const has=new Set(visible().map(e=>e.d));
+  let h=["Su","Mo","Tu","We","Th","Fr","Sa"].map(d=>'<div class="dow">'+d+'</div>').join("");
+  for(let k=0;k<first;k++) h+='<div></div>';
+  for(let d=1;d<=n;d++){ const ds=month+"-"+pad(d); const past=ds<today; const cls=[has.has(ds)?"has":"", ds===today?"today":"", ds===day?"sel":""].join(" ");
+    h+='<button class="'+cls+'" data-d="'+ds+'"'+(past||!has.has(ds)?" disabled":"")+' aria-label="'+fmtDay(ds)+'">'+d+'</button>'; }
+  $("grid").innerHTML=h;
+  [...$("grid").querySelectorAll("button")].forEach(b=>b.onclick=()=>{ day = day===b.dataset.d ? null : b.dataset.d; render(); if(day && window.innerWidth<=780) $("list").scrollIntoView({behavior:"smooth"}); });
+}
+function render(){ renderGrid(); renderList(); }
+$("prev").onclick=()=>{ month=months[months.indexOf(month)-1]; day=null; render(); };
+$("next").onclick=()=>{ month=months[months.indexOf(month)+1]; day=null; render(); };
+$("reset").onclick=()=>{ day=null; render(); };
+CATS.filter(c=>c==="All"||EVENTS.some(e=>e.cat===c)).forEach(c=>{ const b=document.createElement("button"); b.textContent=c; b.setAttribute("aria-pressed",c===cat); b.onclick=()=>{ cat=c; [...$("types").children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===c)); if(day && !visible().some(e=>e.d===day)) day=null; render(); }; $("types").appendChild(b); });
+render();
+</script>
+</body>
+</html>
