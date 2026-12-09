@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Donovan Richards</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<style>
+.project { border:1px solid var(--line); border-top:4px solid var(--accent); border-radius:12px; overflow:hidden; margin:28px 0; }
+.project img { width:100%; display:block; border-bottom:1px solid var(--line); }
+.project .body { padding:22px 26px 26px; }
+.project h2 { margin:6px 0 14px; }
+.project p { margin:0 0 14px; }
+.badge { display:inline-block; font-size:11px; letter-spacing:.08em; text-transform:uppercase; background:var(--paper); color:var(--rust); border:1px solid var(--pline); border-radius:999px; padding:2px 10px; margin-left:8px; vertical-align:middle; }
+.actions { margin-top:20px; }
+.article .actions a { display:inline-block; padding:11px 18px; border-radius:8px; font-weight:500; font-size:15px; text-decoration:none; margin:0 10px 10px 0; border:1px solid var(--accent); }
+.article .actions a.primary { background:var(--accent); color:#fff; }
+.article .actions a.secondary { color:var(--accent); background:#fff; }
+.soon { color:var(--muted); font-size:15px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="logo" href="../index.html">Donovan Richards</a><nav><a href="../index.html#work">Work</a><a href="index.html">Projects</a><a href="../index.html#writing">Writing</a><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></nav></div></header>
+<article class="article"><div>
+<a class="back" href="../index.html">← Back</a>
+<div class="kicker">Projects</div>
+<h1>Things I've built with Claude</h1>
+<p class="dek">Small, working apps that started as ideas and became something you can try.</p>
+
+<section class="project">
+  <img src="../images/project-cfb.jpg" alt="College Football Director: the 2027 season wall, with league weeks and playoff rounds">
+  <div class="body">
+    <div class="kicker">Game · Simulation</div>
+    <h2>College Football Director <span class="badge">Beta</span></h2>
+    <p><strong>The idea.</strong> In the early 1900s, college football and soccer were both amateur, and then they took separate paths. European soccer went pro, added promotion and relegation, and built the Champions League. College football stayed amateur, and the NFL stepped in to meet the demand for pro football. With the playoff still a running argument, I wanted to see what college football might look like if it had gone the way of European soccer.</p>
+    <p><strong>What it is.</strong> A college football management game. You run a program through a season: league play, a Champions League–style playoff for last year's qualifiers, recruiting, the transfer portal, NIL money and boosters, and your staff's hours. Every decision shows up in your inbox, from compliance questions to booster calls.</p>
+    <p><strong>How I built it.</strong> I worked with Claude to put the details together and show what that world might look like in practice.</p>
+    <p><strong>What I'm learning.</strong> So far I've only seen this world through my own eyes, and the next step is yours. Play a season, then tell me what works, what confuses you, and what you'd change.</p>
+    <div class="actions">
+      <a class="primary" href="cfb/">Play the beta</a>
+      <a class="secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSej2AcaCIgYpKfhOzhk4SYwKyjRqWGawfMDZ1DpsQ2EzSuhjw/viewform" target="_blank" rel="noopener">Share feedback</a>
+    </div>
+  </div>
+</section>
+
+<p class="soon">Coming soon: Second Helpings (a family meal tracker) and a family watch list, shown with sample data.</p>
+</div></article>
+<footer><div class="wrap">© 2026 Donovan Richards · <a href="../index.html">wherepenmeetspaper.com</a></div></footer>
+</body>
+</html>
